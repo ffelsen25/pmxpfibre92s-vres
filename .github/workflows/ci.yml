@@ -1,0 +1,21 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  verifier-pdf:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le repository
+        uses: actions/checkout@v4
+
+      - name: Vérifier le PDF
+        run: |
+          python3 -c "from pathlib import Path; p = Path('note_calcul_M3_semelle120_massif80.pdf'); data = p.read_bytes(); assert data.startswith(b'%PDF-'), 'En-tête PDF invalide'; print('PDF présent :', len(data), 'octets')"
